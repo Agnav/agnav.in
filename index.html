@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>agnav — backend engineer</title>
+    <meta
+      name="description"
+      content="agnav, backend engineer. Writing on queues, schemas, storage and the boring decisions that keep systems up."
+    />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f2f2ee" />
+
+    <!-- Static hosts use real routes; local file mode keeps assets beside
+         this index file and uses hash-based navigation. -->
+    <base href="/" />
+    <script>
+      (function () {
+        if (location.protocol === 'file:') {
+          document.querySelector('base').setAttribute('href', new URL('.', location.href));
+          return;
+        }
+        var known =
+          /^(.*?)(\/(?:index\.html)?|\/writing\/?|\/typography\/?|\/posts\/[^/]+\/?)$/.exec(
+            location.pathname
+          );
+        var root = known ? known[1] : '';
+        if (root) document.querySelector('base').setAttribute('href', root + '/');
+      })();
+    </script>
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2315171a'/><text x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23f2f2ee' text-anchor='middle'>a</text></svg>"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/lora-latin-regular.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/newsreader-latin-italic.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/source-sans-3-latin-regular.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/newsreader-latin-regular.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#view">Skip to content</a>
+
+    <header class="site-head wrap">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">a</span>
+        <span class="brand-text">
+          <span class="brand-name">agnav</span>
+          <span class="brand-role">backend engineer</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./writing" data-nav="writing">writing</a>
+        <a href="./" data-nav="about">about</a>
+        <a href="./typography" data-nav="typography">type</a>
+      </nav>
+    </header>
+
+    <main id="view" class="wrap" tabindex="-1"></main>
+
+    <footer class="site-foot wrap">
+      <span>© <span id="year"></span> agnav</span>
+      <span>Every page here is rendered from markdown files.</span>
+    </footer>
+
+    <noscript>
+      <p class="wrap state">
+        This site renders its markdown in the browser, so it needs JavaScript.
+        The source of every page is in <code>content/</code> if you would rather
+        read it there.
+      </p>
+    </noscript>
+
+    <script src="assets/js/markdown.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
