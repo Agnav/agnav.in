@@ -52,6 +52,21 @@ const server = http.createServer((request, response) => {
     return;
   }
 
+  // Refresh post metadata as Markdown changes during a local preview.
+  if (pathname === '/content/index.json') {
+    try {
+      execFileSync(process.execPath, [path.join(__dirname, 'build-index.js')], {
+        cwd: root,
+        stdio: 'ignore',
+      });
+    } catch (error) {
+      console.error('Could not rebuild the Markdown index:', error.message);
+      response.writeHead(500);
+      response.end('Could not build the content index');
+      return;
+    }
+  }
+
   // The client router renders extensionless routes from the app shell.
   if (!path.extname(filename)) {
     filename = path.join(root, 'index.html');

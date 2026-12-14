@@ -33,8 +33,9 @@ Write the post in Markdown.
 The GitHub Pages workflow discovers new `.md` posts and rebuilds
 `content/index.json` automatically on every deployment. The local preview
 rebuilds it when started, too. You only need to add the Markdown file and push.
-For a right-side thumbnail in the writing list, put an image in `assets/images/`
-and add `image: assets/images/your-image.jpg` to the post's frontmatter.
+For a right-side thumbnail in the writing list and a cover above the post's
+first section, put an image in `assets/images/` and add
+`image: assets/images/your-image.jpg` to the post's frontmatter.
 
 The About page at `/` is rendered from `content/about.md`. The writing index
 is at `/writing`; edit `content/home.md` for its heading and subheading. The renderer supports headings,

@@ -10,21 +10,21 @@
       "minutes": 2
     },
     {
+      "slug": "migrations-that-dont-wake-anyone-up",
+      "title": "Case study : Sipify",
+      "description": "Automating Meta Ads campaign creation for a live marketing automation platform",
+      "date": "2026-11-21",
+      "file": "posts/2026-10-30-migrations-that-dont-wake-anyone-up.md",
+      "words": 366,
+      "minutes": 2
+    },
+    {
       "slug": "postgres-is-a-queue-until-it-isnt",
       "title": "Case study : DiarchGo",
       "description": "Working through refunds, notifications and admin tools for a live quick-commerce platform",
       "date": "2026-11-21",
       "file": "posts/2026-11-21-postgres-is-a-queue-until-it-isnt.md",
-      "words": 543,
-      "minutes": 2
-    },
-    {
-      "slug": "migrations-that-dont-wake-anyone-up",
-      "title": "Case study: Sipify",
-      "description": "Automating creative generation and Meta Ads campaign creation",
-      "date": "2026-10-30",
-      "file": "posts/2026-10-30-migrations-that-dont-wake-anyone-up.md",
-      "words": 377,
+      "words": 528,
       "minutes": 2
     },
     {

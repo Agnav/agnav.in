@@ -483,6 +483,23 @@ code {
   line-height: 1.5;
 }
 
+.article-cover {
+  grid-column: 2;
+  margin: 1.25rem 0 0;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--paper-deep);
+}
+
+.article-cover img {
+  display: block;
+  width: 100%;
+  height: 24rem;
+  object-fit: contain;
+  background: var(--paper-deep);
+}
+
 .prose,
 .source-view {
   grid-column: 2;
@@ -986,6 +1003,7 @@ code {
 
   .article-title,
   .article-subtitle,
+  .article-cover,
   .hero-title,
   .hero-sub,
   .prose,

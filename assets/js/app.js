@@ -69,6 +69,14 @@
     return API.escapeHtml(text);
   }
 
+  function contentImage(path) {
+    var image = String(path || '').replace(/^\/+/, '');
+    if (!/^assets\/images\/[a-z0-9_.-]+\.(?:png|jpe?g|webp|svg)$/i.test(image)) {
+      return '';
+    }
+    return url('/' + image);
+  }
+
   function fmtDate(iso) {
     if (!iso) return '';
     var date = new Date(iso.length === 10 ? iso + 'T00:00:00' : iso);
@@ -120,6 +128,7 @@
 
   function entryHtml(post) {
     var route = '/posts/' + post.slug;
+    var imageUrl = contentImage(post.image);
     return (
       '<li class="entry">' +
       '<a class="entry-link" href="' + url(route) + '">' +
@@ -133,9 +142,9 @@
         ? '<span class="entry-desc">' + esc(post.description) + '</span>'
         : '') +
       '</span>' +
-      (post.image
+      (imageUrl
         ? '<img class="entry-thumb" src="' +
-          url('/' + String(post.image).replace(/^\/+/, '')) +
+          esc(imageUrl) +
           '" alt="' + esc(post.title) + '">'
         : '<span class="entry-thumb entry-thumb-empty" aria-hidden="true"></span>') +
       '</a>' +
@@ -173,6 +182,7 @@
   }
 
   function articleView(opts) {
+    var coverImage = contentImage(opts.image);
     var meta = opts.meta
       .filter(Boolean)
       .map(function (item) {
@@ -193,6 +203,11 @@
       '<h1 class="article-title">' + esc(opts.title) + '</h1>' +
       (opts.subtitle
         ? '<p class="article-subtitle">' + esc(opts.subtitle) + '</p>'
+        : '') +
+      (coverImage
+        ? '<figure class="article-cover"><img src="' +
+          esc(coverImage) +
+          '" alt="' + esc(opts.title) + '"></figure>'
         : '') +
       '<div class="prose">' + opts.html + '</div>' +
       '<pre class="source-view" hidden></pre>' +
@@ -403,8 +418,9 @@
         return {
           html: articleView({
             title: title,
-            subtitle: entry.description || '',
-            meta: [fmtDate(entry.date), entry.minutes + ' min'],
+          subtitle: entry.description || '',
+          image: entry.image || parsed.fields.image || '',
+          meta: [fmtDate(entry.date), entry.minutes + ' min'],
             file: entry.file.split('/').pop(),
             html: API.render(raw),
           }),
