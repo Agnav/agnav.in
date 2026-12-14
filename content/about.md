@@ -68,8 +68,8 @@ This site has no CMS in the usual sense. Every page here is a markdown file in t
 ## Work experience
 
 :::experience
-Diarchgo ↗ | Backend Engineer | June 2026 – October 2026 | /posts/postgres-is-a-queue-until-it-isnt | assets/images/diarchgo-logo.webp
-Sipify ↗ | Software Engineer | September 2025 – May 2026 | /posts/migrations-that-dont-wake-anyone-up | assets/images/sipify.logo.webp
+Diarchgo ↗ | Backend Engineer | June 2026 – October 2026 | /posts/case-study-diarchgo | assets/images/diarchgo-logo.webp
+Sipify ↗ | Software Engineer | September 2025 – May 2026 | /posts/case-study-sipify | assets/images/sipify.logo.webp
 :::
 
 ## What a day looks like

@@ -34,15 +34,7 @@
     return FILE ? '#' + path : BASE + path;
   }
 
-  function resolveAssetPaths(html) {
-    if (FILE) return html;
-    return html.replace(
-      /\b(src=["'])\/?assets\//g,
-      function (_, prefix) {
-        return prefix + BASE + '/assets/';
-      }
-    );
-  }
+  API.setAssetBase(FILE ? '' : BASE);
 
   function routeOf() {
     if (FILE) {
@@ -447,9 +439,10 @@
         html: articleView({
           title: parsed.fields.title || 'About',
           subtitle: parsed.fields.description || '',
+          image: parsed.fields.image || '',
           meta: [minutesOf(parsed.body) + ' min'],
           file: 'about.md',
-          html: resolveAssetPaths(API.render(raw)),
+          html: API.render(raw),
           skills: skillList(parsed.fields.skills),
           skillsTable: true,
         }),

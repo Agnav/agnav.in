@@ -17,6 +17,7 @@
   var HR = /^\s{0,3}(-{3,}|\*{3,}|_{3,})\s*$/;
   var QUOTE = /^\s{0,3}>/;
   var EXPERIENCE = /^\s{0,3}:::experience\s*$/;
+  var ASSET_BASE = '';
 
   /* Placeholder used to park generated HTML (code spans, links) while the
      rest of the line is still being processed. A control character cannot
@@ -207,7 +208,9 @@
             '<article class="experience-item">' +
               '<span class="experience-mark' + (logo ? ' has-logo' : '') + '" aria-hidden="true">' +
                 (logo
-                  ? '<img class="experience-logo" src="' + escapeHtml(logo) + '" alt="">'
+                  ? '<img class="experience-logo" src="' +
+                    escapeHtml((ASSET_BASE ? ASSET_BASE + '/' : '') + logo) +
+                    '" alt="">'
                   : escapeHtml(initials)) +
               '</span>' +
               '<div class="experience-details">' +
@@ -448,6 +451,9 @@
   /* ------------------------------------------------------------------ */
 
   global.Markdown = {
+    setAssetBase: function (base) {
+      ASSET_BASE = String(base || '').replace(/\/+$/, '');
+    },
     parseFrontmatter: parseFrontmatter,
     render: function (source) {
       return renderBlocks(parseFrontmatter(source).body, { used: {} });
