@@ -34,6 +34,16 @@
     return FILE ? '#' + path : BASE + path;
   }
 
+  function resolveAssetPaths(html) {
+    if (FILE) return html;
+    return html.replace(
+      /\b(src=["'])\/?assets\//g,
+      function (_, prefix) {
+        return prefix + BASE + '/assets/';
+      }
+    );
+  }
+
   function routeOf() {
     if (FILE) {
       /* Hashes that don't look like a route (the skip link, for instance)
@@ -75,6 +85,32 @@
       return '';
     }
     return url('/' + image);
+  }
+
+  function skillList(value) {
+    var items = Array.isArray(value) ? value : String(value || '').split(',');
+    var groups = [];
+    var flatSkills = [];
+    items.forEach(function (item) {
+      if (item && typeof item === 'object' && !Array.isArray(item)) {
+        Object.keys(item).forEach(function (label) {
+          var skills = Array.isArray(item[label]) ? item[label] : [item[label]];
+          groups.push({
+            label: String(label).trim(),
+            skills: skills.map(String).map(function (skill) {
+              return skill.trim();
+            }).filter(Boolean),
+          });
+        });
+      } else {
+        var skill = String(item).trim();
+        if (skill) flatSkills.push(skill);
+      }
+    });
+    if (flatSkills.length) groups.unshift({ label: '', skills: flatSkills });
+    return groups.filter(function (group) {
+      return group.skills.length > 0;
+    });
   }
 
   function fmtDate(iso) {
@@ -210,6 +246,38 @@
           '" alt="' + esc(opts.title) + '"></figure>'
         : '') +
       '<div class="prose">' + opts.html + '</div>' +
+      (opts.skills && opts.skills.length
+        ? '<section class="article-skills' +
+          (opts.skillsTable ? ' article-skills-table' : '') +
+          '" aria-labelledby="article-skills-title">' +
+          '<h2 id="article-skills-title">Skills</h2>' +
+          (opts.skillsTable
+            ? '<table><thead><tr><th scope="col">Area</th><th scope="col">Skills</th></tr></thead><tbody>' +
+              opts.skills.map(function (group) {
+                return (
+                  '<tr><th scope="row">' + esc(group.label || 'Other') +
+                  '</th><td><ul class="skill-badges">' +
+                  group.skills.map(function (skill) {
+                    return '<li>' + esc(skill) + '</li>';
+                  }).join('') +
+                  '</ul></td></tr>'
+                );
+              }).join('') +
+              '</tbody></table>'
+            : opts.skills.map(function (group) {
+                return (
+                  '<div class="skill-group">' +
+                  (group.label ? '<h3>' + esc(group.label) + '</h3>' : '') +
+                  '<ul class="skill-badges">' +
+                  group.skills.map(function (skill) {
+                    return '<li>' + esc(skill) + '</li>';
+                  }).join('') +
+                  '</ul>' +
+                  '</div>'
+                );
+              }).join('')) +
+          '</section>'
+        : '') +
       '<pre class="source-view" hidden></pre>' +
       '</article>'
     );
@@ -381,7 +449,9 @@
           subtitle: parsed.fields.description || '',
           meta: [minutesOf(parsed.body) + ' min'],
           file: 'about.md',
-          html: API.render(raw),
+          html: resolveAssetPaths(API.render(raw)),
+          skills: skillList(parsed.fields.skills),
+          skillsTable: true,
         }),
         title: (parsed.fields.title || 'About') + ' — agnav',
         nav: 'about',
@@ -419,7 +489,8 @@
           html: articleView({
             title: title,
           subtitle: entry.description || '',
-          image: entry.image || parsed.fields.image || '',
+            image: entry.image || parsed.fields.image || '',
+            skills: skillList(entry.skills || parsed.fields.skills),
           meta: [fmtDate(entry.date), entry.minutes + ' min'],
             file: entry.file.split('/').pop(),
             html: API.render(raw),

@@ -36,6 +36,17 @@ rebuilds it when started, too. You only need to add the Markdown file and push.
 For a right-side thumbnail in the writing list and a cover above the post's
 first section, put an image in `assets/images/` and add
 `image: assets/images/your-image.jpg` to the post's frontmatter.
+Add a YAML array to show skill badges at the bottom of an article. Grouped
+arrays render as subsections:
+
+```yaml
+skills:
+  - Backend:
+      - TypeScript
+      - PostgreSQL
+  - Cloud:
+      - AWS Lambda
+```
 
 The About page at `/` is rendered from `content/about.md`. The writing index
 is at `/writing`; edit `content/home.md` for its heading and subheading. The renderer supports headings,

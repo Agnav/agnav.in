@@ -2,6 +2,22 @@
 title: Case study : Sipify
 description: Automating Meta Ads campaign creation for a live marketing automation platform
 date: 2026-11-21
+image: 'assets/images/sipify.logo.webp'
+skills:
+      - NestJS
+      - TypeScript
+      - PostgreSQL
+      - DynamoDB
+      - AWS SQS
+      - AWS Lambda
+      - Stripe
+      - Razorpay
+      - Gemini API
+      - Meta Marketing API
+      - AWS Cognito
+      - Docker
+      - AWS ECS
+      - GitHub Actions
 ---
 ## What is Sipify
  
@@ -52,6 +68,4 @@ Sipify is a live marketing automation platform. As a junior engineer I owned the
 - Implemented JWT authentication backed by AWS Cognito.
  
 - Containerized the backend with Docker, built images in GitHub Actions, and migrated the marketing service from EC2 to AWS ECS.
- 
-NestJS · TypeScript · PostgreSQL · DynamoDB · AWS SQS · AWS Lambda · Stripe · Razorpay · Gemini API · Meta Marketing API · AWS Cognito · Docker · AWS ECS · GitHub Actions
  

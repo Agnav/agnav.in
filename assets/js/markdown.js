@@ -55,18 +55,60 @@
     if (!match) return { fields: {}, body: source };
 
     var fields = {};
+    var listField = '';
+    var listGroup = '';
     match[1].split(/\r?\n/).forEach(function (line) {
       var found = FIELD.exec(line.trim());
-      if (!found) return;
-      var value = found[2].trim();
-      if (
-        value.length > 1 &&
-        (value[0] === '"' || value[0] === "'") &&
-        value[0] === value[value.length - 1]
-      ) {
-        value = value.slice(1, -1);
+      if (found) {
+        var value = found[2].trim();
+        if (!value) {
+          fields[found[1]] = [];
+          listField = found[1];
+          listGroup = '';
+          return;
+        }
+        if (
+          value.length > 1 &&
+          (value[0] === '"' || value[0] === "'") &&
+          value[0] === value[value.length - 1]
+        ) {
+          value = value.slice(1, -1);
+        }
+        fields[found[1]] = value;
+        listField = '';
+        listGroup = '';
+        return;
       }
-      fields[found[1]] = value;
+
+      var item = /^(\s*)-\s+(.*)$/.exec(line);
+      if (item && listField && Array.isArray(fields[listField])) {
+        var indent = item[1].length;
+        var entry = item[2].trim();
+        if (
+          entry.length > 1 &&
+          (entry[0] === '"' || entry[0] === "'") &&
+          entry[0] === entry[entry.length - 1]
+        ) {
+          entry = entry.slice(1, -1);
+        }
+        if (indent <= 2 && /:$/.test(entry)) {
+          listGroup = entry.replace(/:\s*$/, '').trim();
+          var group = {};
+          group[listGroup] = [];
+          fields[listField].push(group);
+        } else if (indent > 2 && listGroup) {
+          var lastGroup = fields[listField][fields[listField].length - 1];
+          if (lastGroup && Array.isArray(lastGroup[listGroup])) {
+            lastGroup[listGroup].push(entry);
+          }
+        } else {
+          listGroup = '';
+          fields[listField].push(entry);
+        }
+      } else if (line.trim()) {
+        listField = '';
+        listGroup = '';
+      }
     });
 
     return { fields: fields, body: source.slice(match[0].length) };

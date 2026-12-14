@@ -3,7 +3,18 @@ title: Case study : DiarchGo
 description: Working through refunds, notifications and admin tools for a live quick-commerce platform
 date: 2026-11-21
 image: 'assets/images/diarchgo-logo.webp'
+skills:
+  - NestJS
+  - TypeScript
+  - MongoDB 
+  - Redis
+  - BullMQ 
+  - Razorpay 
+  - Firebase Cloud Messaging (FCM) 
+  - AWS S3 
+  - AWS Amplify
 ---
+
 ## What is DiarchGo
  
 DiarchGo is a live quick-commerce delivery service fulfilling daily orders through its own network of dark stores. I worked on the backend as part of a 3–4 person team, mainly on refunds, notifications and the admin dashboard. The apps below are what this backend powers.
@@ -70,5 +81,4 @@ DiarchGo is a live quick-commerce delivery service fulfilling daily orders throu
  
 **Faster dashboards, and exports that no longer time out.**
  
-NestJS · TypeScript · MongoDB · Redis · BullMQ · Razorpay · Firebase Cloud Messaging (FCM) · AWS S3 · AWS Amplify
  

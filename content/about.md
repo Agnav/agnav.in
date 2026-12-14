@@ -1,6 +1,62 @@
 ---
 title: About me
 description: Who I am, what I actually do all day, and how to reach me.
+image: assets/images/ascii-art.webp
+skills:
+  - Backend development:
+      - Node.js
+      - Express.js
+      - NestJS
+      - TypeScript
+      - JavaScript
+      - Python
+      - REST APIs
+      - JWT
+      - OAuth 2.0
+
+  - Databases:
+      - MongoDB
+      - Mongoose
+      - MongoDB Aggregation
+      - MongoDB Atlas
+      - PostgreSQL
+      - DynamoDB
+      - Redis
+      - SQL
+      - Indexing and Query Optimization
+
+  - Queues and background jobs:
+      - BullMQ
+      - AWS SQS
+      - AWS Lambda
+      - Retries with Backoff
+      - Idempotent Processing
+
+  - Cloud and DevOps:
+      - AWS S3
+      - AWS Lambda
+      - AWS ECS
+      - AWS Amplify
+      - AWS Cognito
+      - Docker
+      - GitHub Actions
+      - Linux
+      - CloudWatch
+      - OpenTelemetry
+      - Prometheus
+      - Jaeger
+
+  - Integrations:
+      - Stripe
+      - Razorpay
+      - Meta Marketing API
+      - Google Gemini API
+      - Firebase Cloud Messaging
+
+  - Frontend:
+      - React
+      - React Query
+      - Zustand
 ---
 
 ## TL;DR

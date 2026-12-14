@@ -20,18 +20,56 @@ function parseFrontmatter(markdown) {
   if (!match) return { fields: {}, body: markdown };
 
   const fields = {};
+  let listField = '';
+  let listGroup = '';
   for (const line of match[1].split(/\r?\n/)) {
     const field = line.match(/^([a-zA-Z_][\w-]*):\s*(.*)$/);
-    if (!field) continue;
-    let value = field[2].trim();
-    if (
-      value.length > 1 &&
-      (value[0] === '"' || value[0] === "'") &&
-      value.at(-1) === value[0]
-    ) {
-      value = value.slice(1, -1);
+    if (field) {
+      let value = field[2].trim();
+      if (!value) {
+        fields[field[1]] = [];
+        listField = field[1];
+        listGroup = '';
+        continue;
+      }
+      if (
+        value.length > 1 &&
+        (value[0] === '"' || value[0] === "'") &&
+        value.at(-1) === value[0]
+      ) {
+        value = value.slice(1, -1);
+      }
+      fields[field[1]] = value;
+      listField = '';
+      listGroup = '';
+      continue;
     }
-    fields[field[1]] = value;
+
+    const item = line.match(/^(\s*)-\s+(.*)$/);
+    if (item && listField && Array.isArray(fields[listField])) {
+      const indent = item[1].length;
+      let value = item[2].trim();
+      if (
+        value.length > 1 &&
+        (value[0] === '"' || value[0] === "'") &&
+        value.at(-1) === value[0]
+      ) {
+        value = value.slice(1, -1);
+      }
+      if (indent <= 2 && /:$/.test(value)) {
+        listGroup = value.replace(/:\s*$/, '').trim();
+        fields[listField].push({ [listGroup]: [] });
+      } else if (indent > 2 && listGroup) {
+        const group = fields[listField][fields[listField].length - 1];
+        if (Array.isArray(group[listGroup])) group[listGroup].push(value);
+      } else {
+        listGroup = '';
+        fields[listField].push(value);
+      }
+    } else if (line.trim()) {
+      listField = '';
+      listGroup = '';
+    }
   }
 
   return { fields, body: markdown.slice(match[0].length) };
@@ -68,6 +106,13 @@ const posts = files
       file: `posts/${filename}`,
       minutes: readMinutes(body),
       ...(fields.image ? { image: fields.image } : {}),
+      ...(fields.skills && fields.skills.length
+        ? {
+            skills: Array.isArray(fields.skills)
+              ? fields.skills
+              : fields.skills.split(',').map((skill) => skill.trim()).filter(Boolean),
+          }
+        : {}),
     };
   })
   .filter(Boolean)

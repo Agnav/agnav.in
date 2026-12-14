@@ -6,7 +6,6 @@
       "description": "Exponential backoff gets all the attention, but the interesting failures happen when every client shares the same idea of when to try again.",
       "date": "2026-12-09",
       "file": "posts/2026-12-09-retries-are-a-clock-problem.md",
-      "words": 536,
       "minutes": 2
     },
     {
@@ -15,8 +14,24 @@
       "description": "Automating Meta Ads campaign creation for a live marketing automation platform",
       "date": "2026-11-21",
       "file": "posts/2026-10-30-migrations-that-dont-wake-anyone-up.md",
-      "words": 366,
-      "minutes": 2
+      "minutes": 2,
+      "image": "assets/images/sipify.logo.webp",
+      "skills": [
+        "NestJS",
+        "TypeScript",
+        "PostgreSQL",
+        "DynamoDB",
+        "AWS SQS",
+        "AWS Lambda",
+        "Stripe",
+        "Razorpay",
+        "Gemini API",
+        "Meta Marketing API",
+        "AWS Cognito",
+        "Docker",
+        "AWS ECS",
+        "GitHub Actions"
+      ]
     },
     {
       "slug": "postgres-is-a-queue-until-it-isnt",
@@ -24,8 +39,19 @@
       "description": "Working through refunds, notifications and admin tools for a live quick-commerce platform",
       "date": "2026-11-21",
       "file": "posts/2026-11-21-postgres-is-a-queue-until-it-isnt.md",
-      "words": 528,
-      "minutes": 2
+      "minutes": 2,
+      "image": "assets/images/diarchgo-logo.webp",
+      "skills": [
+        "NestJS",
+        "TypeScript",
+        "MongoDB",
+        "Redis",
+        "BullMQ",
+        "Razorpay",
+        "Firebase Cloud Messaging (FCM)",
+        "AWS S3",
+        "AWS Amplify"
+      ]
     },
     {
       "slug": "the-logs-i-regret",
@@ -33,7 +59,6 @@
       "description": "Six years of production logging has left me with a short list of things I will never put in a log line again.",
       "date": "2026-09-14",
       "file": "posts/2026-09-14-the-logs-i-regret.md",
-      "words": 460,
       "minutes": 2
     }
   ]
