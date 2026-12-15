@@ -28,7 +28,6 @@
   var FILE = location.protocol === 'file:';
   var firstRender = true;
   var token = 0;
-  var teardown = [];
 
   function url(path) {
     return FILE ? '#' + path : BASE + path;
@@ -160,12 +159,12 @@
     return (
       '<li class="entry">' +
       '<a class="entry-link" href="' + url(route) + '">' +
-      '<span class="entry-meta">' +
-      '<span>' + esc(fmtDate(post.date)) + '</span>' +
-      '<span>' + esc(post.minutes + ' min') + '</span>' +
-      '</span>' +
       '<span class="entry-body">' +
       '<span class="entry-title">' + esc(post.title) + '</span>' +
+      '<span class="entry-meta">' +
+      '<span>' + esc(fmtDate(post.date)) + '</span>' +
+      '<span>' + esc(post.minutes + ' min read') + '</span>' +
+      '</span>' +
       (post.description
         ? '<span class="entry-desc">' + esc(post.description) + '</span>'
         : '') +
@@ -220,14 +219,7 @@
 
     return (
       '<article class="layout article">' +
-      '<div class="rail"><div class="rail-inner">' +
-      '<div class="rail-meta">' +
-      meta +
-      (opts.file ? '<span class="rail-file">' + esc(opts.file) + '</span>' : '') +
-      '</div>' +
-      '<button type="button" class="source-toggle" aria-pressed="false">source</button>' +
-      '<nav class="outline" aria-label="On this page" hidden></nav>' +
-      '</div></div>' +
+      (meta ? '<div class="article-meta">' + meta + '</div>' : '') +
       '<h1 class="article-title">' + esc(opts.title) + '</h1>' +
       (opts.subtitle
         ? '<p class="article-subtitle">' + esc(opts.subtitle) + '</p>'
@@ -270,7 +262,6 @@
               }).join('')) +
           '</section>'
         : '') +
-      '<pre class="source-view" hidden></pre>' +
       '</article>'
     );
   }
@@ -278,32 +269,32 @@
   function typographyView() {
     var samples = [
       {
-        name: 'Display title',
-        spec: 'Lora · 42px · 400',
+        name: 'Page title',
+        spec: 'Newsreader · 24px · 400 · 30.72px · −0.36px',
         className: 'type-display',
         sample: 'A considered title',
       },
       {
         name: 'Subtitle',
-        spec: 'Newsreader Italic · 20px · 500',
+        spec: 'Newsreader · 17px · 400 · 26.35px · normal spacing',
         className: 'type-subtitle',
         sample: 'A softer line of supporting text',
       },
       {
         name: 'Section heading',
-        spec: 'Newsreader · 25px · 500',
+        spec: 'Source Sans 3 · 11px · 600 · normal · 1.76px',
         className: 'type-section',
         sample: 'A section heading',
       },
       {
         name: 'Subsection heading',
-        spec: 'Newsreader · 19px · 500',
+        spec: 'Newsreader · 17.5px · 600 · 20.125px · −0.2625px',
         className: 'type-subsection',
         sample: 'A subsection heading',
       },
       {
         name: 'Body text',
-        spec: 'Source Sans 3 · 16px · 400',
+        spec: 'Newsreader · 17px · 400 · 26.35px · normal spacing',
         className: 'type-body',
         sample: 'Readable text for paragraphs, descriptions, and longer notes.',
       },
@@ -440,15 +431,13 @@
           title: parsed.fields.title || 'About',
           subtitle: parsed.fields.description || '',
           image: parsed.fields.image || '',
-          meta: [minutesOf(parsed.body) + ' min'],
-          file: 'about.md',
+          meta: [minutesOf(parsed.body) + ' min read'],
           html: API.render(raw),
           skills: skillList(parsed.fields.skills),
           skillsTable: true,
         }),
         title: (parsed.fields.title || 'About') + ' — agnav',
         nav: 'about',
-        source: raw,
       };
     });
   }
@@ -484,13 +473,11 @@
           subtitle: entry.description || '',
             image: entry.image || parsed.fields.image || '',
             skills: skillList(entry.skills || parsed.fields.skills),
-          meta: [fmtDate(entry.date), entry.minutes + ' min'],
-            file: entry.file.split('/').pop(),
+            meta: [fmtDate(entry.date), entry.minutes + ' min read'],
             html: API.render(raw),
           }),
           title: title + ' — agnav',
           nav: 'writing',
-          source: raw,
         };
       });
     });
@@ -542,19 +529,11 @@
     view.classList.add('view');
   }
 
-  function runTeardown() {
-    teardown.forEach(function (fn) {
-      fn();
-    });
-    teardown = [];
-  }
-
   function render() {
     var route = routeOf();
     var kind = parseRoute(route);
     var mine = ++token;
 
-    runTeardown();
     setActive(kind === 'post' ? 'writing' : kind);
 
     if (FILE) {
@@ -588,8 +567,6 @@
         document.title = page.title;
         setView(page.html);
 
-        if (page.source) wireArticle(page.source);
-
         var hash = location.hash.replace(/^#/, '');
         if (hash && document.getElementById(hash)) {
           document.getElementById(hash).scrollIntoView({ block: 'start' });
@@ -608,94 +585,6 @@
         window.scrollTo(0, 0);
         firstRender = false;
       });
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* Article behaviour: outline, scroll spy, source toggle              */
-  /* ------------------------------------------------------------------ */
-
-  function wireArticle(source) {
-    var prose = view.querySelector('.prose');
-    var sourceView = view.querySelector('.source-view');
-    var toggle = view.querySelector('.source-toggle');
-    var outline = view.querySelector('.outline');
-    if (!prose || !sourceView || !toggle || !outline) return;
-
-    sourceView.textContent = source;
-
-    toggle.addEventListener('click', function () {
-      var showing = toggle.getAttribute('aria-pressed') === 'true';
-      var next = !showing;
-      toggle.setAttribute('aria-pressed', String(next));
-      toggle.textContent = next ? 'rendered' : 'source';
-      prose.hidden = next;
-      sourceView.hidden = !next;
-    });
-
-    var heads = Array.prototype.slice.call(prose.querySelectorAll('h2, h3'));
-    if (heads.length < 2) return;
-
-    outline.innerHTML =
-      '<ol>' +
-      heads
-        .map(function (head) {
-          return (
-            '<li class="depth-' + head.tagName.toLowerCase() + '">' +
-            '<a href="#' + head.id + '">' + esc(head.textContent) + '</a>' +
-            '</li>'
-          );
-        })
-        .join('') +
-      '</ol>';
-    outline.hidden = false;
-
-    var links = Array.prototype.slice.call(outline.querySelectorAll('a'));
-
-    function markActive() {
-      var active = 0;
-      for (var i = 0; i < heads.length; i++) {
-        if (heads[i].getBoundingClientRect().top <= 140) active = i;
-        else break;
-      }
-      links.forEach(function (link, i) {
-        link.classList.toggle('is-active', i === active);
-      });
-    }
-
-    var queued = false;
-    function onScroll() {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(function () {
-        queued = false;
-        markActive();
-      });
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    teardown.push(function () {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    });
-
-    outline.addEventListener('click', function (event) {
-      var link = event.target.closest('a');
-      if (!link) return;
-      event.preventDefault();
-      var target = document.getElementById(link.getAttribute('href').slice(1));
-      if (!target) return;
-      target.scrollIntoView({
-        behavior: reducedMotion() ? 'auto' : 'smooth',
-        block: 'start',
-      });
-      if (!FILE) {
-        history.replaceState(null, '', url(routeOf()) + '#' + target.id);
-      }
-      markActive();
-    });
-
-    markActive();
   }
 
   /* ------------------------------------------------------------------ */

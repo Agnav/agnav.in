@@ -1,6 +1,6 @@
 ---
 title: About me
-description: Who I am, what I actually do all day, and how to reach me.
+description: Backend engineer from Kerala who builds refunds, payments and notification systems, and likes finding the real cause of a bug.
 image: assets/images/ascii-art.webp
 skills:
   - Backend development:
@@ -58,55 +58,49 @@ skills:
       - React Query
       - Zustand
 ---
+---
 
+---
+ 
 ## TL;DR
-
-I'm Agnav. I build backend systems for a living: the APIs, workers and databases that sit behind a product and never get a screenshot. Most of my work is in Go and TypeScript, on Postgres, with a healthy suspicion of anything that calls itself a platform.
-
-This site has no CMS in the usual sense. Every page here is a markdown file in the `content/` folder. When I want to publish something, I write the file, and the site renders it. That is the whole system.
-
-## Work experience
-
-:::experience
-Diarchgo ↗ | Backend Engineer | June 2026 – October 2026 | /posts/case-study-diarchgo | assets/images/diarchgo-logo.webp
-Sipify ↗ | Software Engineer | September 2025 – May 2026 | /posts/case-study-sipify | assets/images/sipify.logo.webp
-:::
-
-## What a day looks like
-
-Roughly, and in no particular order:
-
-- reading a trace to find out why p99 latency doubled on Tuesday
-- writing a migration that has to run while the site is serving traffic
-- deleting a queue that two teams had quietly come to depend on
-- explaining, again, that a cache is not a source of truth
-- reviewing a pull request where the interesting part is the rollback plan
-
-I like the parts of the job that are unglamorous. Correctness under concurrency, backfills, idempotency keys, the shape of an error message at 3am — these are the things that decide whether a product feels trustworthy.
-
-## How I work
-
-I write the design down before I write the code, usually as a short document with three sections: what the system must do, what it must never do, and what we will do when it does the wrong thing anyway. If a decision can't survive being written in a paragraph, it isn't a decision yet.
-
-I prefer boring technology and explicit state. A job table you can query beats a workflow engine you can't. A column you can add beats a JSON blob you can't index. I change my mind when the evidence changes, and I keep the old reasoning around so we can tell which of us was wrong.
-
-## Things I've spent real time on
-
-| Area | What I did there |
-| --- | --- |
-| Payments | idempotent APIs, reconciliation, retry policy |
-| Data pipelines | exactly-once *claims*, at-least-once reality |
-| Postgres | partitioning, lock contention, vacuum archaeology |
-| Reliability | on-call, blameless postmortems, SLOs that mean something |
-
-## Things I'm still bad at
-
-Saying no to an interesting technical problem when the dull one is what the team actually needs. I'm working on it, which is mostly a matter of writing down the cost before opening the editor.
-
+ 
+I'm Agnav, a backend engineer from Kannur, Kerala. I build the parts of software that move orders, money and notifications around, and I try to make them behave when things go wrong. This is where I keep the work I'm proud of and the things I'm still learning.
+ 
+## I build backends that handle money and orders
+ 
+My work so far has been on two live products. At DiarchGo, a quick-commerce platform, I worked on refunds, notifications and the admin dashboard. At Sipify, a marketing automation product, I owned the backend that creates Meta ad campaigns, and I worked on Stripe and Razorpay payments and a credit ledger. The common thread is that a mistake costs real money, so I spend a lot of time on things like duplicate requests, retries and what happens when a job fails halfway.
+ 
+## I like fixing the real cause
+ 
+At DiarchGo, push notifications were reaching only about 20% of Android devices and none of the iOS ones. It looked like a notification problem. It wasn't. Android tokens weren't being refreshed after a user logged in again, and iOS devices had no token at all. Fixing that did more than any amount of retry logic could have.
+ 
+## I'd rather be honest about what I know
+ 
+I try to put only things on my resume that I can explain out loud. If I used a tool briefly, I say so. Frontend is working knowledge for me: I've added features to React and Next.js apps and connected my APIs to them, but I'm a backend engineer first. I also inherited some choices, like which database held what at Sipify, and I'd rather tell you that than invent a reason.
+ 
+## I learn by building small things
+ 
+I studied Computer Science at APJ Abdul Kalam Technological University. In college I wrote a small Python Telegram bot that sent classmates the day's attendance QR code, so they didn't have to wait on the college website. About 10 to 12 people used it regularly. It's retired now, but it's where I got comfortable with scheduled jobs. More recently I built a small OpenTelemetry project with demo services, just to understand spans, context propagation, metrics and traces properly.
+ 
+## What you'll find here
+ 
+Case studies from my work on DiarchGo and Sipify, and notes from my technical blog.
+ 
+## Say hi
+ 
+If something here is useful, or wrong, email me at [pagnav03@gmail.com](mailto:pagnav03@gmail.com). I'm happy to talk about backend work.
+ 
+## Stack
+ 
+TypeScript · JavaScript · Python · SQL · Node.js · NestJS · Express.js · PostgreSQL · MongoDB · DynamoDB · Redis · BullMQ · AWS (SQS, Lambda, S3, ECS, Amplify, Cognito) · Docker · GitHub Actions · Linux · Stripe · Razorpay · Meta Marketing API · Gemini API · Firebase Cloud Messaging · OpenTelemetry · React (working knowledge)
+ 
 ## Now
-
-Currently building backend infrastructure for a small team, reading about distributed systems history, and slowly writing a tool that turns messy logs into something a person can read. When I'm not at a keyboard I'm on a bicycle, which is the only place I reliably stop thinking about queues.
-
+ 
+Refreshing this portfolio, and going deeper on MongoDB transactions, idempotency and observability.
+ 
+*updated 15 Dec 2026*
+ 
 ## Elsewhere
-
-You can find me on [GitHub](https://github.com) and [LinkedIn](https://www.linkedin.com), or just [email me](mailto:hello@example.com). If something here was useful, wrong, or both, I'd like to hear about it.
+ 
+[GitHub](https://github.com/agnav) · [LinkedIn](https://linkedin.com/in/agnav) · [Technical blog](https://medium.com/@agnav/building-my-confidence-and-right-mindset-journey-through-simple-parking-management-system-b5f6d0356f53)
+ 
