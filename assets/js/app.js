@@ -219,7 +219,9 @@
       .join('');
 
     return (
-      '<article class="layout article">' +
+      '<article class="layout article' +
+      (opts.variant ? ' article-' + esc(opts.variant) : '') +
+      '">' +
       (articleMeta
         ? '<div class="article-meta">' + articleMeta + '</div>'
         : '') +
@@ -432,6 +434,7 @@
       return {
         html: articleView({
           title: parsed.fields.title || 'About',
+          variant: 'about',
           subtitle: parsed.fields.description || '',
           image: parsed.fields.image || '',
           readTime: minutesOf(parsed.body) + ' min read',

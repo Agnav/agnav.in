@@ -437,6 +437,10 @@ code {
   height: auto;
 }
 
+.article-about .article-cover img {
+  filter: grayscale(0.5);
+}
+
 .prose {
   grid-column: 2;
 }
@@ -1028,6 +1032,11 @@ code {
 
   .entry-thumb {
     width: 4rem;
+  }
+
+  .article-about .article-cover img {
+    max-width: min(100%, 18rem);
+    max-height: 18rem;
   }
 
   .type-sample {
