@@ -56,9 +56,11 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--body);
-  font-size: var(--step-0);
-  line-height: 1.7;
+  font-family: var(--type-body-family, var(--body));
+  font-size: var(--type-body-size, 16px);
+  font-weight: var(--type-body-weight, 400);
+  line-height: var(--type-body-line-height, 1.7);
+  letter-spacing: var(--type-body-letter-spacing, normal);
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -135,12 +137,14 @@ code {
    ========================================================================== */
 
 .site-head {
+  width: min(100% - 3rem, var(--measure));
+  margin-inline: auto;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1.5rem;
   padding-top: 2.25rem;
-  padding-bottom: var(--gap-section);
+  padding-bottom: 2.5rem;
 }
 
 .brand {
@@ -173,29 +177,31 @@ code {
 
 .brand-name {
   display: block;
-  font-family: var(--body);
-  font-weight: 400;
-  font-size: 1rem;
-  line-height: normal;
-  letter-spacing: normal;
+  font-family: var(--type-brand-family, var(--body));
+  font-weight: var(--type-brand-weight, 400);
+  font-size: var(--type-brand-size, 16px);
+  line-height: var(--type-brand-line-height, normal);
+  letter-spacing: var(--type-brand-letter-spacing, normal);
 }
 
 .brand-role {
   display: block;
-  font-family: var(--body);
-  font-size: var(--step--1);
+  font-family: var(--type-metadata-family, var(--body));
+  font-size: var(--type-metadata-size, 12px);
+  font-weight: var(--type-metadata-weight, 400);
+  line-height: var(--type-metadata-line-height, normal);
+  letter-spacing: var(--type-metadata-letter-spacing, normal);
   color: var(--graphite);
-  line-height: 1.3;
 }
 
 .site-nav {
   display: flex;
   gap: 1.5rem;
-  font-family: var(--body);
-  font-size: 0.84375rem;
-  font-weight: 400;
-  line-height: normal;
-  letter-spacing: normal;
+  font-family: var(--type-nav-family, var(--body));
+  font-size: var(--type-nav-size, 13.5px);
+  font-weight: var(--type-nav-weight, 400);
+  line-height: var(--type-nav-line-height, normal);
+  letter-spacing: var(--type-nav-letter-spacing, normal);
 }
 
 .site-nav a {
@@ -232,11 +238,11 @@ code {
 .hero-title {
   grid-column: 2;
   margin: 0;
-  font-family: var(--heading);
-  font-weight: 400;
-  font-size: 1.5rem;
-  line-height: 1.28;
-  letter-spacing: -0.015em;
+  font-family: var(--type-title-family, var(--display));
+  font-weight: var(--type-title-weight, 400);
+  font-size: var(--type-title-size, 32px);
+  line-height: var(--type-title-line-height, 1.2);
+  letter-spacing: var(--type-title-letter-spacing, -0.015em);
   text-wrap: balance;
 }
 
@@ -244,12 +250,12 @@ code {
   grid-column: 2;
   margin: 1.4rem 0 0;
   max-width: 33rem;
-  font-family: var(--heading);
-  font-style: normal;
-  font-weight: 400;
-  font-size: 1.0625rem;
-  line-height: 1.55;
-  letter-spacing: normal;
+  font-family: var(--type-subtitle-family, var(--heading));
+  font-style: var(--type-subtitle-style, normal);
+  font-weight: var(--type-subtitle-weight, 400);
+  font-size: var(--type-subtitle-size, 17px);
+  line-height: var(--type-subtitle-line-height, 1.55);
+  letter-spacing: var(--type-subtitle-letter-spacing, normal);
   color: var(--graphite);
 }
 
@@ -300,8 +306,11 @@ code {
   flex-wrap: wrap;
   gap: 0.2rem 0.8rem;
   margin-top: 0.25rem;
-  font-family: var(--body);
-  font-size: 0.75rem;
+  font-family: var(--type-metadata-family, var(--body));
+  font-size: var(--type-metadata-size, 12px);
+  font-weight: var(--type-metadata-weight, 400);
+  line-height: var(--type-metadata-line-height, normal);
+  letter-spacing: var(--type-metadata-letter-spacing, normal);
   color: var(--graphite);
 }
 
@@ -313,12 +322,12 @@ code {
 
 .entry-title {
   display: block;
-  font-family: var(--heading);
-  font-style: normal;
-  font-weight: 600;
-  font-size: 1.09375rem;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  font-family: var(--type-subsection-family, var(--heading));
+  font-style: var(--type-subsection-style, normal);
+  font-weight: var(--type-subsection-weight, 500);
+  font-size: var(--type-subsection-size, 20px);
+  line-height: var(--type-subsection-line-height, 1.4);
+  letter-spacing: var(--type-subsection-letter-spacing, normal);
   transition: color 0.15s ease;
 }
 
@@ -357,10 +366,11 @@ code {
   display: block;
   margin-top: 0.4rem;
   color: var(--graphite);
-  font-family: var(--heading);
-  font-size: 1.0625rem;
-  font-weight: 400;
-  line-height: 1.55;
+  font-family: var(--type-body-family, var(--body));
+  font-size: var(--type-body-size, 16px);
+  font-weight: var(--type-body-weight, 400);
+  line-height: var(--type-body-line-height, 1.7);
+  letter-spacing: var(--type-body-letter-spacing, normal);
 }
 
 /* ==========================================================================
@@ -374,8 +384,11 @@ code {
   gap: 0.2rem 0.8rem;
   margin-bottom: 0.45rem;
   color: var(--graphite);
-  font-family: var(--body);
-  font-size: 0.75rem;
+  font-family: var(--type-metadata-family, var(--body));
+  font-size: var(--type-metadata-size, 12px);
+  font-weight: var(--type-metadata-weight, 400);
+  line-height: var(--type-metadata-line-height, normal);
+  letter-spacing: var(--type-metadata-letter-spacing, normal);
 }
 
 .article-meta > span + span::before {
@@ -387,11 +400,11 @@ code {
 .article-title {
   grid-column: 2;
   margin: 0;
-  font-family: var(--heading);
-  font-weight: 400;
-  font-size: 1.5rem;
-  line-height: 1.28;
-  letter-spacing: -0.015em;
+  font-family: var(--type-title-family, var(--display));
+  font-weight: var(--type-title-weight, 400);
+  font-size: var(--type-title-size, 32px);
+  line-height: var(--type-title-line-height, 1.2);
+  letter-spacing: var(--type-title-letter-spacing, -0.015em);
   text-wrap: balance;
 }
 
@@ -399,12 +412,12 @@ code {
   grid-column: 2;
   margin: 1.25rem 0 0;
   color: var(--graphite);
-  font-family: var(--heading);
-  font-size: 1.0625rem;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 1.55;
-  letter-spacing: normal;
+  font-family: var(--type-subtitle-family, var(--heading));
+  font-size: var(--type-subtitle-size, 17px);
+  font-style: var(--type-subtitle-style, normal);
+  font-weight: var(--type-subtitle-weight, 400);
+  line-height: var(--type-subtitle-line-height, 1.55);
+  letter-spacing: var(--type-subtitle-letter-spacing, normal);
 }
 
 .article-cover {
@@ -445,11 +458,11 @@ code {
 
 .article-skills h2 {
   margin: 0 0 0.875rem;
-  font-family: var(--body);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  line-height: normal;
-  letter-spacing: 0.16em;
+  font-family: var(--type-section-family, var(--serif));
+  font-size: var(--type-section-size, 24px);
+  font-weight: var(--type-section-weight, 500);
+  line-height: var(--type-section-line-height, 1.3);
+  letter-spacing: var(--type-section-letter-spacing, -0.005em);
 }
 
 .article-skills-table table {
@@ -505,11 +518,11 @@ code {
 
 .skill-group h3 {
   margin: 0 0 0.45rem;
-  font-family: var(--serif);
-  font-size: 1.09375rem;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  font-family: var(--type-subsection-family, var(--serif));
+  font-size: var(--type-subsection-size, 20px);
+  font-weight: var(--type-subsection-weight, 500);
+  line-height: var(--type-subsection-line-height, 1.4);
+  letter-spacing: var(--type-subsection-letter-spacing, normal);
 }
 
 .prose > :first-child:not(h2):not(h3) {
@@ -518,11 +531,11 @@ code {
 
 .prose p {
   margin: 0 0 0.875rem;
-  font-family: var(--heading);
-  font-size: 1.0625rem;
-  font-weight: 400;
-  line-height: 1.55;
-  letter-spacing: normal;
+  font-family: var(--type-body-family, var(--body));
+  font-size: var(--type-body-size, 16px);
+  font-weight: var(--type-body-weight, 400);
+  line-height: var(--type-body-line-height, 1.7);
+  letter-spacing: var(--type-body-letter-spacing, normal);
 }
 
 .prose p:has(+ ul),
@@ -532,23 +545,23 @@ code {
 
 .prose h2 {
   margin: 3rem 0 0.875rem;
-  font-family: var(--body);
-  font-style: normal;
-  font-weight: 600;
-  font-size: 0.6875rem;
-  line-height: normal;
-  letter-spacing: 0.16em;
+  font-family: var(--type-section-family, var(--serif));
+  font-style: var(--type-section-style, normal);
+  font-weight: var(--type-section-weight, 500);
+  font-size: var(--type-section-size, 24px);
+  line-height: var(--type-section-line-height, 1.3);
+  letter-spacing: var(--type-section-letter-spacing, -0.005em);
   scroll-margin-top: 2rem;
 }
 
 .prose h3 {
   margin: 2.25rem 0 0.875rem;
-  font-family: var(--serif);
-  font-style: normal;
-  font-weight: 600;
-  font-size: 1.09375rem;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  font-family: var(--type-subsection-family, var(--serif));
+  font-style: var(--type-subsection-style, normal);
+  font-weight: var(--type-subsection-weight, 500);
+  font-size: var(--type-subsection-size, 20px);
+  line-height: var(--type-subsection-line-height, 1.4);
+  letter-spacing: var(--type-subsection-letter-spacing, normal);
   scroll-margin-top: 2rem;
 }
 
@@ -790,63 +803,71 @@ code {
 }
 
 .type-display {
-  font-family: var(--heading);
-  font-size: 1.5rem;
-  font-weight: 400;
-  line-height: 1.28;
-  letter-spacing: -0.015em;
+  font-family: var(--type-title-family, var(--display));
+  font-size: var(--type-title-size, 32px);
+  font-weight: var(--type-title-weight, 400);
+  line-height: var(--type-title-line-height, 1.2);
+  letter-spacing: var(--type-title-letter-spacing, -0.015em);
 }
 
 .type-subtitle {
   color: var(--graphite);
-  font-family: var(--heading);
-  font-size: 1.0625rem;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 1.55;
+  font-family: var(--type-subtitle-family, var(--heading));
+  font-size: var(--type-subtitle-size, 17px);
+  font-style: var(--type-subtitle-style, normal);
+  font-weight: var(--type-subtitle-weight, 400);
+  line-height: var(--type-subtitle-line-height, 1.55);
+  letter-spacing: var(--type-subtitle-letter-spacing, normal);
 }
 
 .type-section {
-  font-family: var(--body);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  line-height: normal;
-  letter-spacing: 0.16em;
+  font-family: var(--type-section-family, var(--serif));
+  font-size: var(--type-section-size, 24px);
+  font-weight: var(--type-section-weight, 500);
+  line-height: var(--type-section-line-height, 1.3);
+  letter-spacing: var(--type-section-letter-spacing, -0.005em);
 }
 
 .type-subsection {
-  font-family: var(--serif);
-  font-size: 1.09375rem;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  font-family: var(--type-subsection-family, var(--serif));
+  font-size: var(--type-subsection-size, 20px);
+  font-weight: var(--type-subsection-weight, 500);
+  line-height: var(--type-subsection-line-height, 1.4);
+  letter-spacing: var(--type-subsection-letter-spacing, normal);
 }
 
 .type-body {
-  font-family: var(--heading);
-  font-size: 1.0625rem;
-  font-weight: 400;
-  line-height: 1.55;
+  font-family: var(--type-body-family, var(--body));
+  font-size: var(--type-body-size, 16px);
+  font-weight: var(--type-body-weight, 400);
+  line-height: var(--type-body-line-height, 1.7);
+  letter-spacing: var(--type-body-letter-spacing, normal);
 }
 
 .type-meta {
   color: var(--graphite);
-  font-family: var(--body);
-  font-size: 0.75rem;
-  font-weight: 400;
+  font-family: var(--type-metadata-family, var(--body));
+  font-size: var(--type-metadata-size, 12px);
+  font-weight: var(--type-metadata-weight, 400);
+  line-height: var(--type-metadata-line-height, normal);
+  letter-spacing: var(--type-metadata-letter-spacing, normal);
 }
 
 .type-toc {
   color: var(--graphite);
-  font-family: var(--body);
-  font-size: 0.8125rem;
-  font-weight: 400;
+  font-family: var(--type-contents-family, var(--body));
+  font-size: var(--type-contents-size, 13px);
+  font-weight: var(--type-contents-weight, 400);
+  line-height: var(--type-contents-line-height, normal);
+  letter-spacing: var(--type-contents-letter-spacing, normal);
 }
 
 .type-code {
-  font-family: var(--mono);
-  font-size: 0.8125rem;
-  font-weight: 400;
+  font-family: var(--type-code-family, var(--mono));
+  font-size: var(--type-code-size, 13px);
+  font-weight: var(--type-code-weight, 400);
+  line-height: var(--type-code-line-height, normal);
+  letter-spacing: var(--type-code-letter-spacing, normal);
 }
 
 /* ==========================================================================
@@ -888,6 +909,8 @@ code {
    ========================================================================== */
 
 .site-foot {
+  width: min(100% - 3rem, var(--measure));
+  margin-inline: auto;
   margin-top: 6rem;
   padding: 1.5rem 0 3rem;
   border-top: 1px solid var(--rule);
@@ -895,8 +918,11 @@ code {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 2rem;
-  font-family: var(--body);
-  font-size: var(--step--1);
+  font-family: var(--type-contents-family, var(--body));
+  font-size: var(--type-contents-size, 13px);
+  font-weight: var(--type-contents-weight, 400);
+  line-height: var(--type-contents-line-height, normal);
+  letter-spacing: var(--type-contents-letter-spacing, normal);
   color: var(--graphite);
 }
 
@@ -988,6 +1014,8 @@ code {
   .site-head {
     flex-direction: column;
     gap: 1.25rem;
+    width: min(100% - 2rem, var(--measure));
+    padding-bottom: 2rem;
   }
 
   .site-nav {
@@ -1028,6 +1056,7 @@ code {
   }
 
   .site-foot {
+    width: min(100% - 2rem, var(--measure));
     margin-top: 4rem;
   }
 }

@@ -1,21 +1,12 @@
 {
   "posts": [
     {
-      "slug": "retries-are-a-clock-problem",
-      "title": "Retries are a clock problem",
-      "description": "Exponential backoff gets all the attention, but the interesting failures happen when every client shares the same idea of when to try again.",
-      "date": "2026-12-09",
-      "file": "posts/2026-12-09-retries-are-a-clock-problem.md",
-      "words": 536,
-      "minutes": 2
-    },
-    {
       "slug": "case-study-diarchgo",
       "title": "Case study : DiarchGo",
       "description": "Working through refunds, notifications and admin tools for a live quick-commerce platform",
       "date": "2026-11-21",
       "file": "posts/2026-11-21-case-study-diarchgo.md",
-      "words": 528,
+      "words": 510,
       "minutes": 2
     },
     {
@@ -24,16 +15,7 @@
       "description": "Automating Meta Ads campaign creation for a live marketing automation platform",
       "date": "2026-11-21",
       "file": "posts/2026-11-21-case-study-sipify.md",
-      "words": 344,
-      "minutes": 2
-    },
-    {
-      "slug": "the-logs-i-regret",
-      "title": "The logs I regret",
-      "description": "Six years of production logging has left me with a short list of things I will never put in a log line again.",
-      "date": "2026-09-14",
-      "file": "posts/2026-09-14-the-logs-i-regret.md",
-      "words": 460,
+      "words": 357,
       "minutes": 2
     }
   ]

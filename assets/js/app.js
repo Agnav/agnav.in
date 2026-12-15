@@ -9,6 +9,7 @@
   'use strict';
 
   var API = window.Markdown;
+  var TYPO = window.SiteTypography;
   var view = document.getElementById('view');
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
 
@@ -210,7 +211,7 @@
 
   function articleView(opts) {
     var coverImage = contentImage(opts.image);
-    var meta = opts.meta
+    var articleMeta = [opts.date, opts.readTime]
       .filter(Boolean)
       .map(function (item) {
         return '<span>' + esc(item) + '</span>';
@@ -219,7 +220,9 @@
 
     return (
       '<article class="layout article">' +
-      (meta ? '<div class="article-meta">' + meta + '</div>' : '') +
+      (articleMeta
+        ? '<div class="article-meta">' + articleMeta + '</div>'
+        : '') +
       '<h1 class="article-title">' + esc(opts.title) + '</h1>' +
       (opts.subtitle
         ? '<p class="article-subtitle">' + esc(opts.subtitle) + '</p>'
@@ -270,49 +273,49 @@
     var samples = [
       {
         name: 'Page title',
-        spec: 'Newsreader · 24px · 400 · 30.72px · −0.36px',
+        spec: TYPO.specification('title'),
         className: 'type-display',
         sample: 'A considered title',
       },
       {
         name: 'Subtitle',
-        spec: 'Newsreader · 17px · 400 · 26.35px · normal spacing',
+        spec: TYPO.specification('subtitle'),
         className: 'type-subtitle',
         sample: 'A softer line of supporting text',
       },
       {
         name: 'Section heading',
-        spec: 'Source Sans 3 · 11px · 600 · normal · 1.76px',
+        spec: TYPO.specification('section'),
         className: 'type-section',
         sample: 'A section heading',
       },
       {
         name: 'Subsection heading',
-        spec: 'Newsreader · 17.5px · 600 · 20.125px · −0.2625px',
+        spec: TYPO.specification('subsection'),
         className: 'type-subsection',
         sample: 'A subsection heading',
       },
       {
         name: 'Body text',
-        spec: 'Newsreader · 17px · 400 · 26.35px · normal spacing',
+        spec: TYPO.specification('body'),
         className: 'type-body',
         sample: 'Readable text for paragraphs, descriptions, and longer notes.',
       },
       {
         name: 'Metadata',
-        spec: 'Source Sans 3 · 12px · 400',
+        spec: TYPO.specification('metadata'),
         className: 'type-meta',
         sample: '14 Dec 2026  /  4 min read',
       },
       {
         name: 'Contents',
-        spec: 'Source Sans 3 · 13px · 400',
+        spec: TYPO.specification('contents'),
         className: 'type-toc',
         sample: 'A link in the page contents',
       },
       {
         name: 'Code',
-        spec: 'IBM Plex Mono · 13px · 400',
+        spec: TYPO.specification('code'),
         className: 'type-code',
         sample: 'const steady = true;',
       },
@@ -431,7 +434,7 @@
           title: parsed.fields.title || 'About',
           subtitle: parsed.fields.description || '',
           image: parsed.fields.image || '',
-          meta: [minutesOf(parsed.body) + ' min read'],
+          readTime: minutesOf(parsed.body) + ' min read',
           html: API.render(raw),
           skills: skillList(parsed.fields.skills),
           skillsTable: true,
@@ -473,7 +476,8 @@
           subtitle: entry.description || '',
             image: entry.image || parsed.fields.image || '',
             skills: skillList(entry.skills || parsed.fields.skills),
-            meta: [fmtDate(entry.date), entry.minutes + ' min read'],
+            date: fmtDate(entry.date),
+            readTime: entry.minutes + ' min read',
             html: API.render(raw),
           }),
           title: title + ' — agnav',

@@ -19,13 +19,11 @@ skills:
 
 DiarchGo is a live quick-commerce delivery service fulfilling daily orders through its own network of dark stores. I worked on the backend as part of a 3–4 person team, mainly on refunds, notifications and the admin dashboard. The apps below are what this backend powers.
 
-| ***Platform app downloads*** | ***Android push success rate*** | ***iOS push accepted by APNs*** |
-|:---:|:---:|:---:|
-| **50K+** | **20% → 90%** | **0% → 80%** |
+![Alt text](../../assets/images/metrics_table.webp)
 
 ## Refund processing that can’t double-process
 
-*MongoDB transactions · BullMQ · Idempotent job IDs*
+*mongodb transactions · bullmq · idempotent jobs*
 
 I ran refund creation and its related writes (status, refund record, inventory restock, assignments) in one MongoDB transaction, then moved refund execution onto BullMQ and Redis workers. A conditional status update (pending → processing) stops two workers picking up the same refund, and retries are bounded with backoff. I enqueued jobs only after the transaction commits, with idempotent job IDs, and checked eligibility against order balances and earlier refunds so concurrent requests can’t exceed the refundable amount.
 

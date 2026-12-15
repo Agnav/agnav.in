@@ -2,69 +2,72 @@
 title: About me
 description: Backend engineer from Kerala who builds refunds, payments and notification systems, and likes finding the real cause of a bug.
 image: assets/images/ascii-art.webp
-skills:
-  - Backend development:
-      - Node.js
-      - Express.js
-      - NestJS
-      - TypeScript
-      - JavaScript
-      - Python
-      - REST APIs
-      - JWT
-      - OAuth 2.0
+# skills:
+#   - Backend development:
+#       - Node.js
+#       - Express.js
+#       - NestJS
+#       - TypeScript
+#       - JavaScript
+#       - Python
+#       - REST APIs
+#       - JWT
+#       - OAuth 2.0
 
-  - Databases:
-      - MongoDB
-      - Mongoose
-      - MongoDB Aggregation
-      - MongoDB Atlas
-      - PostgreSQL
-      - DynamoDB
-      - Redis
-      - SQL
-      - Indexing and Query Optimization
+#   - Databases:
+#       - MongoDB
+#       - Mongoose
+#       - MongoDB Aggregation
+#       - MongoDB Atlas
+#       - PostgreSQL
+#       - DynamoDB
+#       - Redis
+#       - SQL
+#       - Indexing and Query Optimization
 
-  - Queues and background jobs:
-      - BullMQ
-      - AWS SQS
-      - AWS Lambda
-      - Retries with Backoff
-      - Idempotent Processing
+#   - Queues and background jobs:
+#       - BullMQ
+#       - AWS SQS
+#       - AWS Lambda
+#       - Retries with Backoff
+#       - Idempotent Processing
 
-  - Cloud and DevOps:
-      - AWS S3
-      - AWS Lambda
-      - AWS ECS
-      - AWS Amplify
-      - AWS Cognito
-      - Docker
-      - GitHub Actions
-      - Linux
-      - CloudWatch
-      - OpenTelemetry
-      - Prometheus
-      - Jaeger
+#   - Cloud and DevOps:
+#       - AWS S3
+#       - AWS Lambda
+#       - AWS ECS
+#       - AWS Amplify
+#       - AWS Cognito
+#       - Docker
+#       - GitHub Actions
+#       - Linux
+#       - CloudWatch
+#       - OpenTelemetry
+#       - Prometheus
+#       - Jaeger
 
-  - Integrations:
-      - Stripe
-      - Razorpay
-      - Meta Marketing API
-      - Google Gemini API
-      - Firebase Cloud Messaging
+#   - Integrations:
+#       - Stripe
+#       - Razorpay
+#       - Meta Marketing API
+#       - Google Gemini API
+#       - Firebase Cloud Messaging
 
-  - Frontend:
-      - React
-      - React Query
-      - Zustand
+#   - Frontend:
+#       - React
+#       - React Query
+#       - Zustand
 ---
----
 
----
- 
 ## TL;DR
  
-I'm Agnav, a backend engineer from Kannur, Kerala. I build the parts of software that move orders, money and notifications around, and I try to make them behave when things go wrong. This is where I keep the work I'm proud of and the things I'm still learning.
+I'm Agnav (say it UG-nuv), a backend engineer from Kannur, Kerala. I build the parts of software that move orders, money and notifications around, and I try to make them behave when things go wrong. This is where I keep the work I'm proud of and the things I'm still learning.
+
+## Work Experience
+:::experience
+Diarchgo ↗ | Backend Engineer | June 2026 – October 2026 | /posts/case-study-diarchgo | assets/images/diarchgo-logo.webp
+Sipify ↗ | Software Engineer | September 2025 – May 2026 | /posts/case-study-sipify | assets/images/sipify.logo.webp
+:::
  
 ## I build backends that handle money and orders
  
@@ -96,7 +99,7 @@ TypeScript · JavaScript · Python · SQL · Node.js · NestJS · Express.js · 
  
 ## Now
  
-Refreshing this portfolio, and going deeper on MongoDB transactions, idempotency and observability.
+Refreshing this portfolio, and going deeper on internals and ai.
  
 *updated 15 Dec 2026*
  
