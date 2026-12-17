@@ -1,8 +1,8 @@
 ---
-title: Case study : DiarchGo
+title: DiarchGo: Engineering a live quick-commerce platform
 description: Working through refunds, notifications and admin tools for a live quick-commerce platform
 date: 2026-11-21
-image: 'assets/images/diarchgo-logo.webp'
+image: assets/images/diarchgo-banner.webp
 skills:
   - NestJS
   - TypeScript

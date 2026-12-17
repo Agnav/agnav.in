@@ -2,7 +2,7 @@
   "posts": [
     {
       "slug": "case-study-diarchgo",
-      "title": "Case study : DiarchGo",
+      "title": "DiarchGo: Engineering a live quick-commerce platform",
       "description": "Working through refunds, notifications and admin tools for a live quick-commerce platform",
       "date": "2026-11-21",
       "file": "posts/2026-11-21-case-study-diarchgo.md",
@@ -11,8 +11,8 @@
     },
     {
       "slug": "case-study-sipify",
-      "title": "Case study : Sipify",
-      "description": "Automating Meta Ads campaign creation for a live marketing automation platform",
+      "title": "Sipify: Automating Meta Ads campaign creation",
+      "description": "Building automated campaign workflows and streamlining ad creation for a live marketing automation platform.",
       "date": "2026-11-21",
       "file": "posts/2026-11-21-case-study-sipify.md",
       "words": 357,

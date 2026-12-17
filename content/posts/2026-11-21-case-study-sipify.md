@@ -1,8 +1,8 @@
 ---
-title: Case study : Sipify
-description: Automating Meta Ads campaign creation for a live marketing automation platform
+title: Sipify: Automating Meta Ads campaign creation
+description: Building automated campaign workflows and streamlining ad creation for a live marketing automation platform.
 date: 2026-11-21
-image: 'assets/images/sipify.logo.webp'
+image: 'assets/images/sipify-banner.webp'
 skills:
       - NestJS
       - TypeScript

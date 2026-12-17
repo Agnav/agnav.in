@@ -222,12 +222,12 @@
       '<article class="layout article' +
       (opts.variant ? ' article-' + esc(opts.variant) : '') +
       '">' +
-      (articleMeta
-        ? '<div class="article-meta">' + articleMeta + '</div>'
-        : '') +
       '<h1 class="article-title">' + esc(opts.title) + '</h1>' +
       (opts.subtitle
         ? '<p class="article-subtitle">' + esc(opts.subtitle) + '</p>'
+        : '') +
+      (articleMeta
+        ? '<div class="article-meta">' + articleMeta + '</div>'
         : '') +
       (coverImage
         ? '<figure class="article-cover"><img src="' +
