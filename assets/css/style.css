@@ -980,19 +980,27 @@ code {
   background: none;
 }
 
-.site-foot a.site-foot-mail {
+.site-foot-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.site-foot a.site-foot-social {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  margin-top: 0.35rem;
-  padding: 0.45rem 0.9rem;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
   border: 1px solid var(--rule);
   border-radius: 0.35rem;
   color: var(--ink);
   transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 
-.site-foot a.site-foot-mail:hover {
+.site-foot a.site-foot-social:hover {
   border-color: var(--pine);
   background: var(--pine);
   color: var(--paper);
